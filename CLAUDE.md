@@ -557,3 +557,10 @@ scp → reports:/opt/den-tanaev/public/mislisa/
 
 No backend. No npm. No external dependencies at runtime (Chart.js loaded from CDN).
 Both HTML files work offline if Chart.js CDN is replaced with a local copy.
+
+---
+
+## Git / backup — MANDATORY
+
+This project is backed up to **https://github.com/deetan/mislisa** (public).
+After any meaningful change: `git add -A && git commit && git push`. Do not leave work unpushed at the end of a session.
