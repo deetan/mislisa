@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мислиша – „Савремена" · поређење поколења</title>
+<style>
+:root{--navy:#0f2444;--blue:#1a4a8a;--blue-mid:#2563b0;--blue-light:#3b82f6;--gold:#f59e0b;--bg:#f1f5f9;--surface:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.topnav{background:var(--navy);color:white;padding:0 32px;display:flex;align-items:center;height:48px}
+.topnav-brand{font-weight:800;font-size:1rem;margin-right:28px;white-space:nowrap}
+.topnav-brand span{color:#93c5fd}
+.navlink{display:flex;align-items:center;height:48px;padding:0 16px;color:rgba(255,255,255,.65);text-decoration:none;font-size:.88rem;font-weight:500;border-bottom:3px solid transparent;transition:all .17s;white-space:nowrap}
+.navlink:hover{color:white;background:rgba(255,255,255,.07)}
+.navlink.active{color:white;border-bottom-color:#93c5fd}
+.page-header{background:linear-gradient(135deg,#7c2d12 0%,#b45309 60%,#d97706 100%);color:white;padding:24px 40px 22px;position:relative;overflow:hidden}
+.page-header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:32px;background:linear-gradient(to bottom right,transparent 49%,var(--bg) 50%)}
+.page-header::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.page-header-inner{position:relative;max-width:1320px;margin:0 auto}
+.page-header h1{font-size:1.55rem;font-weight:800;letter-spacing:-.4px}
+.page-header p{opacity:.85;font-size:.88rem;margin-top:6px;max-width:920px;line-height:1.55}
+.container{max-width:1320px;margin:0 auto;padding:24px 20px 60px}
+
+.sav-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+.sav-tot{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+.sav-tot-l{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.sav-tot-v{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.sav-tot-d{font-size:.74rem;color:var(--muted);margin-top:2px}
+.delta-plus{color:#15803d;font-weight:700}
+.delta-minus{color:#b91c1c;font-weight:700}
+.delta-zero{color:var(--muted);font-weight:700}
+
+.cohort-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.cohort{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 20px 18px}
+.cohort-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px dashed #e2e8f0}
+.cohort-title{font-size:1.02rem;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cohort-arrow-h{color:var(--blue-light);font-size:1.05rem;font-weight:900}
+.cohort-stat-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.cohort-stat{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;display:flex;flex-direction:column;line-height:1.2}
+.cohort-stat-v{font-size:.96rem;color:var(--navy);font-weight:800;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums;margin-top:2px}
+
+.cohort-body{display:grid;grid-template-columns:1fr 32px 1fr;gap:10px;align-items:start}
+@media(max-width:680px){.cohort-body{grid-template-columns:1fr;gap:8px}.cohort-mid{display:none}}
+.cohort-col-h{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding:6px 10px;background:#f1f5f9;border-radius:6px;text-align:center}
+.cohort-row{display:grid;grid-template-columns:1fr 32px 1fr;gap:10px;align-items:center;margin-bottom:4px}
+@media(max-width:680px){.cohort-row{grid-template-columns:1fr}}
+.row-student{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:6px;font-size:.8rem;min-height:32px}
+.row-student.matched-l,.row-student.matched-r{background:#ecfdf5;border-left:3px solid #10b981}
+.row-student.lost{background:#fef2f2;border-left:3px solid #fca5a5;opacity:.78}
+.row-student.gain{background:#eff6ff;border-left:3px solid #93c5fd}
+.row-student.empty{visibility:hidden}
+.row-name{flex:1;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.row-award{font-size:.66rem;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.3px;white-space:nowrap}
+.aw-I{background:#fef2f2;color:#b91c1c}
+.aw-II{background:#fff7ed;color:#c2410c}
+.aw-III{background:#f0fdf4;color:#15803d}
+.aw-hvala{background:#eff6ff;color:#1d4ed8}
+.row-pts{font-size:.74rem;color:var(--muted);font-weight:700;min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.mid-arrow{text-align:center;font-size:1.1rem;font-weight:800;min-height:32px;display:flex;align-items:center;justify-content:center}
+.arr-up{color:#15803d}.arr-same{color:#64748b}.arr-down{color:#c2410c}.arr-lost{color:#dc2626}.arr-gain{color:#2563eb}
+.cohort-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.72rem;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed #e2e8f0}
+.lgnd-i{display:flex;align-items:center;gap:5px}
+.lgnd-sw{width:10px;height:10px;border-radius:3px;border-left:3px solid #10b981;background:#ecfdf5}
+.lgnd-sw.lost{border-color:#fca5a5;background:#fef2f2}
+.lgnd-sw.gain{border-color:#93c5fd;background:#eff6ff}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:.76rem}
+footer a{color:var(--blue-light);text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-brand">Мислиша <span>2025–2026</span></div>
+  <a href="savremena.html" class="navlink active" data-nav="savremena">🏫 „Савремена"</a>
+  <a href="mislisa2026.html" class="navlink" data-nav="table">📋 Табела резултата</a>
+  <a href="mislisa2026-analytics.html" class="navlink" data-nav="analytics">📊 Аналитика</a>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1>🏫 „Савремена" · поређење поколења 2025 → 2026</h1>
+    <p>Свако дете које је било у <b>N. разреду 2025</b> сада је у <b>(N+1). разреду 2026</b>. Зелени редови = ученик је присутан у оба поколења (исти ученик — иста школа годину дана касније). Прати континуитет резултата „Савремене" из године у годину.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="sav-totals" id="savTotals"></div>
+  <div class="cohort-grid" id="cohortGrid"></div>
+</div>
+
+<footer>Подаци: <a href="https://arhimedes.rs" target="_blank">arhimedes.rs</a> · Мислиша 2025–2026 · Основни ниво</footer>
+
+<script>
+const SAV_ROWS = [{"g":2025,"r":1,"i":"Михајловић Његош","b":51,"p":"III награда"},{"g":2025,"r":1,"i":"Гласновић Никола","b":50,"p":"Похвала"},{"g":2025,"r":1,"i":"Зубов Платон","b":50,"p":"Похвала"},{"g":2025,"r":1,"i":"Исаев Андреј","b":47,"p":"Похвала"},{"g":2025,"r":2,"i":"Кхоренко Микхаил","b":60,"p":"I награда"},{"g":2025,"r":2,"i":"Бурсаћ Андрија","b":56,"p":"II награда"},{"g":2025,"r":2,"i":"Великанов Владислав","b":56,"p":"II награда"},{"g":2025,"r":2,"i":"Кукушкин Илија","b":56,"p":"II награда"},{"g":2025,"r":2,"i":"Козлова Нина","b":52,"p":"III награда"},{"g":2025,"r":2,"i":"Миленковић Александар","b":52,"p":"III награда"},{"g":2025,"r":2,"i":"Радовановић Петар","b":52,"p":"III награда"},{"g":2025,"r":2,"i":"Стромило Ева","b":52,"p":"III награда"},{"g":2025,"r":2,"i":"Чудак Дариа","b":52,"p":"III награда"},{"g":2025,"r":2,"i":"Петровић Вукашин","b":47,"p":"Похвала"},{"g":2025,"r":3,"i":"Кезић Филип","b":75,"p":"Похвала"},{"g":2025,"r":4,"i":"Станковић Филип","b":92,"p":"III награда"},{"g":2025,"r":4,"i":"Алибашић Алим","b":86,"p":"Похвала"},{"g":2025,"r":4,"i":"Кокеза Вукашин","b":82,"p":"Похвала"},{"g":2025,"r":4,"i":"Стевановић Василије","b":81,"p":"Похвала"},{"g":2025,"r":5,"i":"Нургалиев Агљам","b":82,"p":"Похвала"},{"g":2025,"r":6,"i":"Абакумов Виктор","b":84,"p":"Похвала"},{"g":2025,"r":6,"i":"Стаменић Петар","b":82,"p":"Похвала"},{"g":2026,"r":1,"i":"Батуро Фома","b":52,"p":"III награда"},{"g":2026,"r":1,"i":"Новаковић Василије","b":47,"p":"Похвала"},{"g":2026,"r":1,"i":"Кандоба Марк","b":46,"p":"Похвала"},{"g":2026,"r":1,"i":"Косовац Лука","b":46,"p":"Похвала"},{"g":2026,"r":1,"i":"Синев Роман","b":46,"p":"Похвала"},{"g":2026,"r":2,"i":"Јанковић Ђорђе","b":56,"p":"II награда"},{"g":2026,"r":2,"i":"Мосуровић Наташа","b":56,"p":"II награда"},{"g":2026,"r":2,"i":"Танаев Федор","b":55,"p":"II награда"},{"g":2026,"r":2,"i":"Јукин Јан","b":53,"p":"III награда"},{"g":2026,"r":2,"i":"Станковић Михал","b":48,"p":"Похвала"},{"g":2026,"r":3,"i":"Кхоренко Микхаил","b":100,"p":"I награда"},{"g":2026,"r":3,"i":"Великанов Владислав","b":95,"p":"II награда"},{"g":2026,"r":3,"i":"Михајловић Његош","b":95,"p":"II награда"},{"g":2026,"r":3,"i":"Чудак Дарија","b":95,"p":"II награда"},{"g":2026,"r":3,"i":"Кукушкин Илија","b":90,"p":"III награда"},{"g":2026,"r":3,"i":"Козлова Нина","b":89,"p":"III награда"},{"g":2026,"r":3,"i":"Петровић Вукашин","b":86,"p":"Похвала"},{"g":2026,"r":3,"i":"Бурњиков Лев","b":83,"p":"Похвала"},{"g":2026,"r":3,"i":"Бурсаћ Андрија","b":82,"p":"Похвала"},{"g":2026,"r":3,"i":"Радовановић Петар","b":80,"p":"Похвала"},{"g":2026,"r":3,"i":"Миленковић Александар","b":78,"p":"Похвала"},{"g":2026,"r":4,"i":"Јоксимовић Виктор","b":84,"p":"Похвала"},{"g":2026,"r":4,"i":"Кезић Филип","b":80,"p":"Похвала"},{"g":2026,"r":4,"i":"Костић Алекса","b":79,"p":"Похвала"},{"g":2026,"r":5,"i":"Станковић Филип","b":82,"p":"Похвала"},{"g":2026,"r":5,"i":"Табаковић Сергеј","b":82,"p":"Похвала"},{"g":2026,"r":6,"i":"Нургалиев Аглиам","b":75,"p":"Похвала"},{"g":2026,"r":7,"i":"Бусигин Јегор","b":83,"p":"Похвала"},{"g":2026,"r":7,"i":"Хинић Саша","b":80,"p":"Похвала"},{"g":2026,"r":7,"i":"Абакумов Виктор","b":78,"p":"Похвала"}];
+const AW_RANK = {"I награда":4, "II награда":3, "III награда":2, "Похвала":1};
+const AW_SHORT = {"I награда":"I", "II награда":"II", "III награда":"III", "Похвала":"Похв"};
+const AW_CLASS = {"I награда":"aw-I", "II награда":"aw-II", "III награда":"aw-III", "Похвала":"aw-hvala"};
+const AW_KEY   = {"I награда":"I", "II награда":"II", "III награда":"III", "Похвала":"hvala"};
+
+function normName(s){return s.toLowerCase().replace(/[^а-яёђјљњћџ\s]/gi,'').replace(/\s+/g,' ').trim();}
+function nameKey(s){
+  const parts=normName(s).split(' ');
+  if(parts.length<2) return parts[0]||'';
+  return parts[0]+'|'+parts[1].slice(0,2);
+}
+function escHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);}
+function studentCell(row, kind){
+  if(!row) return `<div class="row-student empty"><span class="row-name">&nbsp;</span></div>`;
+  return `<div class="row-student ${kind}">
+    <span class="row-name" title="${escHtml(row.i)}">${escHtml(row.i)}</span>
+    <span class="row-award ${AW_CLASS[row.p]}">${AW_SHORT[row.p]}</span>
+    <span class="row-pts">${row.b}</span>
+  </div>`;
+}
+function midArrow(left, right){
+  if(left && right){
+    const dl=AW_RANK[left.p], dr=AW_RANK[right.p];
+    if(dr>dl) return `<div class="mid-arrow arr-up" title="Награда виша">↗</div>`;
+    if(dr<dl) return `<div class="mid-arrow arr-down" title="Награда нижа">↘</div>`;
+    return `<div class="mid-arrow arr-same" title="Иста награда">→</div>`;
+  }
+  if(left && !right)  return `<div class="mid-arrow arr-lost" title="Није у 2026">✗</div>`;
+  if(!left && right)  return `<div class="mid-arrow arr-gain" title="Нов у 2026">＋</div>`;
+  return `<div class="mid-arrow"></div>`;
+}
+function countAwards(rows){
+  const c={I:0,II:0,III:0,hvala:0,total:rows.length,scoreSum:0};
+  rows.forEach(r=>{c[AW_KEY[r.p]]++;c.scoreSum+=r.b;});
+  c.avg = rows.length? +(c.scoreSum/rows.length).toFixed(1) : 0;
+  return c;
+}
+function deltaSpan(d){
+  if(d>0) return `<span class="delta-plus">+${d}</span>`;
+  if(d<0) return `<span class="delta-minus">${d}</span>`;
+  return `<span class="delta-zero">±0</span>`;
+}
+function renderCohort(gradeFrom){
+  const left  = SAV_ROWS.filter(r=>r.g===2025 && r.r===gradeFrom).sort((a,b)=>b.b-a.b);
+  const right = SAV_ROWS.filter(r=>r.g===2026 && r.r===gradeFrom+1).sort((a,b)=>b.b-a.b);
+  const matches=[], lostList=[], gainList=[];
+  const rightUsed=new Set();
+  left.forEach(l=>{
+    const k=nameKey(l.i);
+    const idx=right.findIndex((rr,i)=>!rightUsed.has(i) && nameKey(rr.i)===k);
+    if(idx>=0){matches.push({l,r:right[idx]});rightUsed.add(idx);}
+    else lostList.push(l);
+  });
+  right.forEach((rr,i)=>{if(!rightUsed.has(i)) gainList.push(rr);});
+  matches.sort((a,b)=> (AW_RANK[b.r.p]-AW_RANK[a.r.p]) || (b.r.b-a.r.b));
+  lostList.sort((a,b)=> (AW_RANK[b.p]-AW_RANK[a.p]) || (b.b-a.b));
+  gainList.sort((a,b)=> (AW_RANK[b.p]-AW_RANK[a.p]) || (b.b-a.b));
+  const cL=countAwards(left), cR=countAwards(right);
+  const retention = left.length ? Math.round(matches.length/left.length*100) : 0;
+  let rowsHtml='';
+  matches.forEach(({l,r})=>{rowsHtml+=`<div class="cohort-row">${studentCell(l,'matched-l')}${midArrow(l,r)}${studentCell(r,'matched-r')}</div>`;});
+  lostList.forEach(l=>{rowsHtml+=`<div class="cohort-row">${studentCell(l,'lost')}${midArrow(l,null)}${studentCell(null,'empty')}</div>`;});
+  gainList.forEach(r=>{rowsHtml+=`<div class="cohort-row">${studentCell(null,'empty')}${midArrow(null,r)}${studentCell(r,'gain')}</div>`;});
+  const dTot=cR.total-cL.total;
+  return `<div class="cohort">
+    <div class="cohort-h">
+      <div class="cohort-title">
+        <span>${gradeFrom}. разред <small style="color:var(--muted);font-weight:600">(2025)</small></span>
+        <span class="cohort-arrow-h">→</span>
+        <span>${gradeFrom+1}. разред <small style="color:var(--muted);font-weight:600">(2026)</small></span>
+      </div>
+      <div class="cohort-stat-row">
+        <div class="cohort-stat">Победника<span class="cohort-stat-v">${cL.total} → ${cR.total} ${deltaSpan(dTot)}</span></div>
+        <div class="cohort-stat">Задржало се<span class="cohort-stat-v">${matches.length} / ${cL.total} (${retention}%)</span></div>
+        <div class="cohort-stat">Нових<span class="cohort-stat-v">${gainList.length}</span></div>
+      </div>
+    </div>
+    <div class="cohort-body">
+      <div><div class="cohort-col-h">2025 · ${gradeFrom}. разред — ${cL.total} награђ. (I:${cL.I} II:${cL.II} III:${cL.III} Пох:${cL.hvala})</div></div>
+      <div></div>
+      <div><div class="cohort-col-h">2026 · ${gradeFrom+1}. разред — ${cR.total} награђ. (I:${cR.I} II:${cR.II} III:${cR.III} Пох:${cR.hvala})</div></div>
+    </div>
+    ${rowsHtml}
+    <div class="cohort-legend">
+      <div class="lgnd-i"><span class="lgnd-sw"></span> исти ученик у оба поколења</div>
+      <div class="lgnd-i"><span class="lgnd-sw lost"></span> ученик из 2025 није у 2026</div>
+      <div class="lgnd-i"><span class="lgnd-sw gain"></span> нов ученик у 2026</div>
+      <div class="lgnd-i">↗ виша награда · → иста · ↘ нижа</div>
+    </div>
+  </div>`;
+}
+function renderTotals(){
+  const r25=SAV_ROWS.filter(r=>r.g===2025), r26=SAV_ROWS.filter(r=>r.g===2026);
+  const c25=countAwards(r25), c26=countAwards(r26);
+  document.getElementById('savTotals').innerHTML=`
+    <div class="sav-tot"><div class="sav-tot-l">Укупно награђ.</div><div class="sav-tot-v">${c25.total} → ${c26.total}</div><div class="sav-tot-d">${deltaSpan(c26.total-c25.total)} у 2026</div></div>
+    <div class="sav-tot"><div class="sav-tot-l">I награда</div><div class="sav-tot-v" style="color:#b91c1c">${c25.I} → ${c26.I}</div><div class="sav-tot-d">${deltaSpan(c26.I-c25.I)}</div></div>
+    <div class="sav-tot"><div class="sav-tot-l">II награда</div><div class="sav-tot-v" style="color:#c2410c">${c25.II} → ${c26.II}</div><div class="sav-tot-d">${deltaSpan(c26.II-c25.II)}</div></div>
+    <div class="sav-tot"><div class="sav-tot-l">III награда</div><div class="sav-tot-v" style="color:#15803d">${c25.III} → ${c26.III}</div><div class="sav-tot-d">${deltaSpan(c26.III-c25.III)}</div></div>
+    <div class="sav-tot"><div class="sav-tot-l">Похвала</div><div class="sav-tot-v" style="color:#1d4ed8">${c25.hvala} → ${c26.hvala}</div><div class="sav-tot-d">${deltaSpan(c26.hvala-c25.hvala)}</div></div>
+    <div class="sav-tot"><div class="sav-tot-l">Просечан бод</div><div class="sav-tot-v">${c25.avg} → ${c26.avg}</div><div class="sav-tot-d">${deltaSpan(+(c26.avg-c25.avg).toFixed(1))}</div></div>
+  `;
+}
+function renderAll(){
+  renderTotals();
+  let html='';
+  for(let g=1;g<=7;g++){
+    const has=SAV_ROWS.some(r=>(r.g===2025&&r.r===g)||(r.g===2026&&r.r===g+1));
+    if(has) html+=renderCohort(g);
+  }
+  document.getElementById('cohortGrid').innerHTML=html;
+}
+renderAll();
+</script>
+</body>
+</html>
