@@ -1,5 +1,10 @@
 # Мислиша — Analytics Web App
 
+## Response language
+**Always reply in English**, even when the user writes in Russian. The user explicitly prefers English (Cyrillic costs ~2× more tokens). Switch only if explicitly asked ("ответь по-русски" / "in Russian"). Pass this rule to any subagents you spawn.
+
+---
+
 **Live URLs:**
 - Home / Савремена: https://den.tanaev.su/mislisa/  (index.html is symlink → savremena.html)
 - Main table:        https://den.tanaev.su/mislisa/mislisa2026.html
