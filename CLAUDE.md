@@ -6,10 +6,10 @@
 ---
 
 **Live URLs:**
-- Home / Савремена: https://den.tanaev.su/mislisa/  (index.html is symlink → savremena.html)
-- Main table:        https://den.tanaev.su/mislisa/mislisa2026.html
-- Analytics:         https://den.tanaev.su/mislisa/mislisa2026-analytics.html
-- Савремена (canon): https://den.tanaev.su/mislisa/savremena.html
+- Home / Савремена: https://tanaev.dev/mislisa/  (index.html is symlink → savremena.html)
+- Main table:        https://tanaev.dev/mislisa/mislisa2026.html
+- Analytics:         https://tanaev.dev/mislisa/mislisa2026-analytics.html
+- Савремена (canon): https://tanaev.dev/mislisa/savremena.html
 
 **Project folder:** `/Users/dt/Projects/mislisa/`
 
@@ -41,12 +41,11 @@ mislisa/
 
 **Deployment target:**
 ```
-SSH host alias : reports
+SSH host alias : den
 Server IP      : 144.124.242.180
-Web root       : /opt/den-tanaev/public/
-Deploy dir     : /opt/den-tanaev/public/mislisa/   ← scp HTML files here
-Web server     : nginx → den.tanaev.su
-Live URL base  : https://den.tanaev.su/mislisa/
+Deploy dir     : /opt/tanaev-dev/apps/mislisa/   ← scp HTML files here
+Web server     : nginx (site tanaev-dev) → tanaev.dev
+Live URL base  : https://tanaev.dev/mislisa/   (moved from den.tanaev.su/mislisa/ on 2026-12-07; old URLs 301)
 Index page     : index.html is a SYMLINK → savremena.html (so /mislisa/ serves Савремена)
 ```
 
@@ -63,8 +62,8 @@ Everything below was moved verbatim to [docs/reference.md](docs/reference.md):
 
 ## Architecture (short)
 Python scraper -> `data/mislisa_{year}.json` -> combiner `mislisa_all.json` -> analytics `mislisa_analytics.json` ->
-HTML generator embeds JSON into the two pages -> `scp` to `reports:/opt/den-tanaev/public/mislisa/`
-(nginx serves den.tanaev.su/mislisa/). No backend, no npm; Chart.js from CDN.
+HTML generator embeds JSON into the two pages -> `scp` to `den:/opt/tanaev-dev/apps/mislisa/`
+(nginx serves tanaev.dev/mislisa/). No backend, no npm; Chart.js from CDN.
 
 ## Git / backup — MANDATORY
 

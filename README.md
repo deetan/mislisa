@@ -6,16 +6,16 @@ records and browse school / city / grade analytics — with zero backend.
 
 ---
 
-**Status:** one-off, actively maintained · **Stack:** static HTML + vanilla JS + Chart.js (CDN), Python for data prep · **Runs at:** https://den.tanaev.su/mislisa/
+**Status:** one-off, actively maintained · **Stack:** static HTML + vanilla JS + Chart.js (CDN), Python for data prep · **Runs at:** https://tanaev.dev/mislisa/ (moved from `den.tanaev.su/mislisa/` on 2026-12-07; old URLs 301)
 
 **Live pages:**
 
 | Page | URL |
 |------|-----|
-| Home — „Савремена" generations comparison (default index) | https://den.tanaev.su/mislisa/ |
-| Searchable results table (11,052 rows, 2025 + 2026) | https://den.tanaev.su/mislisa/mislisa2026.html |
-| Analytics dashboard (school/city rankings, heatmap, charts) | https://den.tanaev.su/mislisa/mislisa2026-analytics.html |
-| „Савремена" (canonical URL for the home page) | https://den.tanaev.su/mislisa/savremena.html |
+| Home — „Савремена" generations comparison (default index) | https://tanaev.dev/mislisa/ |
+| Searchable results table (11,052 rows, 2025 + 2026) | https://tanaev.dev/mislisa/mislisa2026.html |
+| Analytics dashboard (school/city rankings, heatmap, charts) | https://tanaev.dev/mislisa/mislisa2026-analytics.html |
+| „Савремена" (canonical URL for the home page) | https://tanaev.dev/mislisa/savremena.html |
 
 ---
 
@@ -56,10 +56,10 @@ is no runtime backend — the browser just reads in-page constants.
   [embed]    inject JSON into HTML templates (placeholder + str.replace)
           │  → mislisa2026.html · mislisa2026-analytics.html · savremena.html
           ▼
-  [deploy]   scp → reports:/opt/den-tanaev/public/mislisa/
+  [deploy]   scp → den:/opt/tanaev-dev/apps/mislisa/
           │
           ▼
-       nginx  →  https://den.tanaev.su/mislisa/   (index.html is a symlink → savremena.html)
+       nginx  →  https://tanaev.dev/mislisa/   (index.html is a symlink → savremena.html)
 ```
 
 The `data/*.json` files are the source of truth for regeneration. The deployed HTML files
@@ -121,11 +121,12 @@ Ship the static files to the personal reports host over SSH:
 scp /Users/dt/Projects/mislisa/savremena.html \
     /Users/dt/Projects/mislisa/mislisa2026.html \
     /Users/dt/Projects/mislisa/mislisa2026-analytics.html \
-    reports:/opt/den-tanaev/public/mislisa/
+    den:/opt/tanaev-dev/apps/mislisa/
 ```
 
-- SSH alias `reports` → the reports server; web root `/opt/den-tanaev/public/`.
-- nginx serves the `mislisa/` directory at `https://den.tanaev.su/mislisa/`.
+- SSH alias `den` → the personal server; deploy dir `/opt/tanaev-dev/apps/mislisa/`.
+- nginx (site `tanaev-dev`) serves that directory at `https://tanaev.dev/mislisa/`; the nginx block lives in the
+  separate tanaev-dev repo, not here.
 - `index.html` on the server is a **symlink → `savremena.html`**, so `/mislisa/` opens the home page.
 
 ## Ownership

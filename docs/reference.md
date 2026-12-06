@@ -415,13 +415,14 @@ html = html.replace("__AV_PLACEHOLDER__", json.dumps(analytics, ensure_ascii=Fal
 
 ```bash
 scp /Users/dt/Projects/mislisa/mislisa2026.html \
-    reports:/opt/den-tanaev/public/mislisa/mislisa2026.html
+    den:/opt/tanaev-dev/apps/mislisa/mislisa2026.html
 
 scp /Users/dt/Projects/mislisa/mislisa2026-analytics.html \
-    reports:/opt/den-tanaev/public/mislisa/mislisa2026-analytics.html
+    den:/opt/tanaev-dev/apps/mislisa/mislisa2026-analytics.html
 ```
 
-SSH alias `reports` → `144.124.242.180`. Deploy dir is `/opt/den-tanaev/public/mislisa/` (served at `https://den.tanaev.su/mislisa/`).
+SSH alias `den` → `144.124.242.180`. Deploy dir is `/opt/tanaev-dev/apps/mislisa/` (served at `https://tanaev.dev/mislisa/`;
+moved from `den.tanaev.su/mislisa/` on 2026-12-07, old URLs 301).
 
 ---
 
@@ -504,8 +505,8 @@ Python HTML generator (or manual embedding)
     ↓ embeds JSON constants into HTML template
     ↓ produces mislisa2026.html + mislisa2026-analytics.html
 
-scp → reports:/opt/den-tanaev/public/mislisa/
-    ↓ nginx serves at den.tanaev.su/mislisa/
+scp → den:/opt/tanaev-dev/apps/mislisa/
+    ↓ nginx serves at tanaev.dev/mislisa/
 ```
 
 No backend. No npm. No external dependencies at runtime (Chart.js loaded from CDN).
