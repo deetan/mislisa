@@ -1,1 +1,9 @@
 .DS_Store
+
+# Grade 3 practice PDFs and their scans/build scripts: third-party contest papers,
+# kept on this Mac only because this repo is public (decided 2026-12-22)
+/Kengur_3-4_razred_2008-2026.pdf
+/Mislisa_3_razred_2007-2024.pdf
+/Mislisa_3_razred_resenja.pdf
+/Olimpijade_3_razred_sa_resenjima.pdf
+/sources/
