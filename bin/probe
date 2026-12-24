@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Probe for https://tanaev.dev/mislisa/: is it served, and is it this checkout?
+# Strictly read-only: GETs, log reads and checksums. Never restarts, deploys, writes or sends anything.
+# One call, <= 2 KB. First line OK / WARN / FAIL + reason; exit 1 only on FAIL.
+set -uo pipefail
+# Hard cap of 15 s for the whole run (--wait has its own limit).
+if [ -z "${PROBE_INNER:-}" ] && [ "${1:-}" != --wait ]; then
+  PROBE_INNER=1 exec perl -e '$p = fork; if (!$p) { setpgrp; exec @ARGV } $SIG{ALRM} = sub { kill "TERM", -$p;
+    print "FAIL timed out after 15 s: nothing was confirmed\n"; exit 1 }; alarm 15; waitpid $p, 0; exit($? >> 8)' "$0" "$@"
+fi
+cd "$(dirname "$0")/.." || exit 1
+F="" W="" N=""
+fail() { F="$F; $*"; }
+warn() { W="$W; $*"; }
+note() { N="$N$*"$'\n'; }
+finish() { # $1 = text for the OK line
+  local line="OK $1" rc=0
+  if [ -n "$F" ]; then line="FAIL ${F#; }$W" rc=1; elif [ -n "$W" ]; then line="WARN ${W#; }"; fi
+  printf '%s\n%s' "$line" "$N" | head -c 2000
+  exit $rc
+}
+code() { curl -sI -o /dev/null -m 6 -w '%{http_code}' "$1"; }
+same() { # $1 = URL, $2 = tracked file: is the served copy byte-identical to this checkout?
+  local a b; a=$(curl -sf -m 8 --compressed "$1" | shasum -a 256); b=$(shasum -a 256 <"$2")
+  [ "$a" = "$b" ]
+}
+BASE=${PROBE_BASE:-https://tanaev.dev/mislisa}
+for p in :savremena.html mislisa2026.html:mislisa2026.html mislisa2026-analytics.html:mislisa2026-analytics.html; do # URL path:tracked file
+  c=$(code "$BASE/${p%%:*}")
+  if [ "$c" != 200 ]; then fail "/${p%%:*} answers $c"
+  elif same "$BASE/${p%%:*}" "${p#*:}"; then note "/${p%%:*} (${p#*:}): live copy identical to this checkout"
+  else warn "/${p%%:*} (${p#*:}): live copy differs from this checkout (not deployed?)"; fi
+done
+note "not checked: rendering and filters in a browser"
+finish "all pages served, identical to this checkout"

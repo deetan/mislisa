@@ -65,6 +65,8 @@ Python scraper -> `data/mislisa_{year}.json` -> combiner `mislisa_all.json` -> a
 HTML generator embeds JSON into the two pages -> `scp` to `den:/opt/tanaev-dev/apps/mislisa/`
 (nginx serves tanaev.dev/mislisa/). No backend, no npm; Chart.js from CDN.
 
+**Check it:** `bin/probe` (one read-only call: every page served, live = this checkout?); which check fits which change: `.claude/skills/verify/SKILL.md`.
+
 ## Git / backup — MANDATORY
 
 This project is backed up to **https://github.com/deetan/mislisa** (public).
